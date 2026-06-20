@@ -1,0 +1,30 @@
+{
+  "method": "GradCAM (ResNet50)",
+  "note": "GradCAM binarized at threshold=0.5 and compared against ground truth masks pixel-by-pixel",
+  "overall": {
+    "f1": 0.2543,
+    "iou": 0.1457,
+    "auc": 0.8296,
+    "eer": 0.2413
+  },
+  "per_class": {
+    "copymove": {
+      "f1": 0.3557,
+      "iou": 0.2163
+    },
+    "enhancement": {
+      "f1": 0.2711,
+      "iou": 0.1568
+    },
+    "removal": {
+      "f1": 0.3035,
+      "iou": 0.1789
+    },
+    "splicing": {
+      "f1": 0.1617,
+      "iou": 0.088
+    }
+  },
+  "best_class": "copymove",
+  "weakest_class": "splicing"
+}
