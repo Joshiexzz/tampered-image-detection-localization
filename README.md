@@ -110,7 +110,7 @@ Steps 3 and 4 need an NVIDIA card. The early stopping and `LOC_BATCH_SIZE` setti
 
 ## Where the images come from
 
-The images aren't in this repository, and the files don't record the full list of sources. The names of the example results (`COCO_DF_...`) match [DF2023](https://zenodo.org/record/7326540) by David Fischinger and Martin Boyer, CC BY 4.0, which is made from MS COCO photos. The team took the authentic images from [MS COCO](https://cocodataset.org/#termsofuse).
+The images aren't in this repository, and the files don't record the full list of sources. The names of the example results (`COCO_DF_...`) match [DF2023](https://zenodo.org/record/7326540) by David Fischinger and Martin Boyer, CC BY 4.0, which is made from MS COCO photos. The team took authentic images from [MS COCO](https://cocodataset.org/#termsofuse), and collected other images from the internet with no fixed source. The licence of those is unknown, and the COCO and DF2023 terms don't cover them.
 
 COCO's annotations are under CC BY 4.0. The COCO Consortium doesn't own the photos. They come from Flickr, and using them must follow the Flickr terms of use.
 
