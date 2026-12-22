@@ -1,0 +1,10 @@
+torch>=2.3
+torchvision>=0.18
+transformers
+scikit-learn
+numpy
+pillow
+opencv-python
+matplotlib
+seaborn
+tqdm

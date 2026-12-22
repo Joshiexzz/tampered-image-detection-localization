@@ -22,10 +22,12 @@ def compute_seg_metrics(preds, targets, threshold=0.5):
     tn_int = (tn >= 0.5).astype(int)
     bn     = (pn >= threshold).astype(int)
 
-    tp  = ((bn==1)&(tn_int==1)).sum()
-    fp  = ((bn==1)&(tn_int==0)).sum()
-    fn  = ((bn==0)&(tn_int==1)).sum()
-    tnn = ((bn==0)&(tn_int==0)).sum()
+    # int() matters: with 32 bit counts (NumPy 1.x on Windows) the total for the
+    # 60,000 training images goes past 2.1 billion and wraps around.
+    tp  = int(((bn==1)&(tn_int==1)).sum())
+    fp  = int(((bn==1)&(tn_int==0)).sum())
+    fn  = int(((bn==0)&(tn_int==1)).sum())
+    tnn = int(((bn==0)&(tn_int==0)).sum())
 
     total = tp + fp + fn + tnn
     prec  = tp / (tp + fp  + 1e-8)

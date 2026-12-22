@@ -291,11 +291,16 @@ def plot_summary_dashboard(class_metrics, overall, ckpt_epoch, save_dir):
               if class_metrics.get(i) is not None]
     aucs   = [class_metrics[i]["auc"] for i in range(Config.NUM_CLASSES)
               if class_metrics.get(i) is not None]
-    eers   = [class_metrics[i]["eer"] for i in range(Config.NUM_CLASSES)
-              if class_metrics.get(i) is not None
-              and class_metrics[i].get("eer") is not None
-              and class_metrics[i]["eer"] is not None
-              and np.isfinite(float(class_metrics[i]["eer"]))]
+    # Authentic images have no tampered pixels, so they have no EER or AUC.
+    # Keep each name next to its value, or the bars get the wrong labels.
+    eer_pairs = [(Config.CLASS_NAMES[i], float(class_metrics[i]["eer"]))
+                 for i in range(Config.NUM_CLASSES)
+                 if class_metrics.get(i) is not None
+                 and class_metrics[i].get("eer") is not None
+                 and np.isfinite(float(class_metrics[i]["eer"]))]
+    eer_names = [n for n, _ in eer_pairs]
+    eers      = [e for _, e in eer_pairs]
+    xe        = np.arange(len(eers))
 
     x = np.arange(len(names))
     w = 0.22
@@ -337,8 +342,8 @@ def plot_summary_dashboard(class_metrics, overall, ckpt_epoch, save_dir):
     # ── AUC per class ─────────────────────────────────────────────────
     ax3 = fig.add_subplot(gs[1, 0])
     bars = ax3.bar(x, aucs, color="#4CAF50", alpha=0.85, edgecolor="white")
-    ax3.axhline(np.mean(aucs), color="red", lw=1.5, linestyle="--",
-                label=f"Mean={np.mean(aucs):.3f}")
+    ax3.axhline(np.nanmean(aucs), color="red", lw=1.5, linestyle="--",
+                label=f"Mean={np.nanmean(aucs):.3f}")
     for b in bars:
         ax3.text(b.get_x()+b.get_width()/2, b.get_height()+0.002,
                  f"{b.get_height():.3f}", ha="center", fontsize=8)
@@ -349,7 +354,7 @@ def plot_summary_dashboard(class_metrics, overall, ckpt_epoch, save_dir):
     # ── EER per class ─────────────────────────────────────────────────
     ax4 = fig.add_subplot(gs[1, 1])
     if eers:
-        bars = ax4.bar(x[:len(eers)], eers, color="#FF5722",
+        bars = ax4.bar(xe, eers, color="#FF5722",
                        alpha=0.85, edgecolor="white")
         ax4.axhline(np.mean(eers), color="red", lw=1.5, linestyle="--",
                     label=f"Mean={np.mean(eers):.4f}")
@@ -360,7 +365,7 @@ def plot_summary_dashboard(class_metrics, overall, ckpt_epoch, save_dir):
         ax4.legend(fontsize=9)
     ax4.set_title("EER per Class\n(Lower = Better)",
                   fontsize=12, fontweight="bold")
-    ax4.set_xticks(x); ax4.set_xticklabels(names, fontsize=9, rotation=15)
+    ax4.set_xticks(xe); ax4.set_xticklabels(eer_names, fontsize=9, rotation=15)
     ax4.grid(axis="y", alpha=0.3)
 
     plt.tight_layout()
