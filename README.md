@@ -74,7 +74,7 @@ As a baseline, using the classifier's own Grad-CAM heatmap as a mask gives F1 0.
 ## Known limits
 
 * **The localizer was told the right class during the test.** `test_evaluate.py` gives it the true class, but `infer.py` has only the classifier's guess. So the results on a new image can be lower than the table. We haven't measured by how much.
-* **The model may partly learn how a file was saved.** Our earlier [single classifier](https://github.com/Joshiexzz/tampered-image-resnet-classifier) calls untouched photos edited when they are cut to 256 x 256 and saved as JPEG quality 75. That hasn't been tested on this model, but the near perfect score for `authentic` is a reason to check.
+* **The model may partly learn how a file was saved.** Our earlier [single classifier](https://github.com/prashambanepali/Tampered_Image-ResNet-95.92-) calls untouched photos edited when they are cut to 256 x 256 and saved as JPEG quality 75. That hasn't been tested on this model, but the near perfect score for `authentic` is a reason to check.
 * **The split can't be checked from this repository.** It was made at random, and the lists of files aren't published. If two edits of the same photo fell into training and test, the scores are a bit too high.
 * **Don't compare 96.31% directly with the 95.92% of the single classifier.** That one is a validation score, and the settings are different. We also can't show that both used the same test images.
 * `train_accuracy` in `logs/localizer_history.json` goes above 1 because of a counting error during training. It is fixed in the code now. The validation and test scores use far fewer pixels, so they aren't affected.
